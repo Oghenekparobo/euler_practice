@@ -1,14 +1,19 @@
 <?php
+$limit = 4000000;
+$x = 0;
+$y = 1;
 
-$limit = 1000;
 $sum = 0;
 
-
-for ($i = 1; $i < $limit; $i++) {
-    if ($i % 3 === 0 || $i % 5 === 0) {
-        $sum += $i;
+while ($x <= $limit) {
+    if ($x % 2 === 0) {
+        $sum += $x;
     }
+
+    $next = $x + $y;
+    $x = $y;
+    $y = $x;
 }
 
 
-echo "The sum of all the multiples of 3 or 5 below $limit is: $sum\n";
+echo $sum;
